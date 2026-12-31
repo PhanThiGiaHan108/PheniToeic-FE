@@ -33,13 +33,13 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/#exam-modes" className="hover:text-orange-600 dark:hover:text-orange-400">
-                  Phòng thi thử Split-pane
+                <Link href="/guest-test/de-danh-gia-nhanh-mini-20" className="hover:text-orange-600 dark:hover:text-orange-400">
+                  Làm thử Mini Test (Khách)
                 </Link>
               </li>
               <li>
-                <Link href="/#features" className="hover:text-orange-600 dark:hover:text-orange-400">
-                  Lộ trình 4 kỹ năng
+                <Link href="/#exam-modes" className="hover:text-orange-600 dark:hover:text-orange-400">
+                  Đề thi thử
                 </Link>
               </li>
             </ul>

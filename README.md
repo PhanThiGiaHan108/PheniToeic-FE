@@ -30,7 +30,7 @@ Giao diện Web chính thức của **PheniToeic** — Hệ thống hỗ trợ �
   - `(auth)/`: `login/`, `register/`, `forgot-password/`, `callback/`, `onboarding/` (nhận diện email `@st.phenikaa-uni.edu.vn`, tính Khóa = `2 số đầu - 6`, kiểm tra MSSV K17–18 8 số / K19+ 12 số).
   - `(student)/`:
     - `dashboard/` & `leaderboard/` *(Module 7: Biểu đồ năng lực & BXH Tất cả / Khoa-Viện Phenikaa)*
-    - `tests/[testId]/` *(Module 2 & 3: Mini Test 15', Đề đầu vào 100c/60', TOEIC Full Test 200c/120')*
+    - `tests/[testId]/` *(Module 2 & 3: Mini Test 15', Đề đầu vào 50c/60' — Nghe 10 · Ngữ pháp 15 · Từ vựng 15 · Đọc hiểu 10, TOEIC Full Test 200c/120')*
     - `practice/parts/` & `practice/grammar/` *(Module 4: Luyện Part 1–7, chỉnh tốc độ audio, Transcript song ngữ, Tap-to-translate)*
     - `vocabulary/flashcards/` & `mistakes/` *(Module 4: 600 từ TOEIC, Flashcard SRS, Print/Export, Sổ tay lỗi sai & Bookmark)*
     - `speaking-writing/speaking/` & `speaking-writing/writing/` *(Module 5: Ghi âm, Word Counter, theo dõi mục tiêu 4 kỹ năng & AI chấm bài)*

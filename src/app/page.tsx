@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from "next/link";
 import {
   ArrowRight,
   Award,
@@ -19,68 +19,68 @@ import {
   Trophy,
   Users,
   Zap,
-} from 'lucide-react';
-import { SiteHeader } from '@/components/layout/site-header';
-import { SiteFooter } from '@/components/layout/site-footer';
+} from "lucide-react";
+import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
 import {
   AnimatedCounter,
   HeroInteractivePreview,
   ScrollReveal,
   SpotlightCard,
-} from '@/components/ui/motion';
+} from "@/components/ui/motion";
 
 const EXAM_MODES = [
   {
-    badge: 'Guest Mode · Làm thử ngay',
+    badge: "Guest Mode · Làm thử ngay",
     badgeClass:
-      'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300',
-    title: 'Mini Test Đánh giá nhanh',
-    duration: '15 phút',
-    questions: '20 câu hỏi',
+      "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300",
+    title: "Mini Test Đánh giá nhanh",
+    duration: "15 phút",
+    questions: "20 câu hỏi",
     description:
-      '8 câu Listening (Part 1–4) + 12 câu Reading (Part 5–7). Cho phép làm thử không cần đăng nhập để ước lượng nhanh trình độ hiện tại.',
+      "10 câu Listening (Part 1–4, riêng Part 3 & 4 đúng chuẩn 3 câu/audio) + 10 câu Reading (Part 5–7). Cho phép làm thử không cần đăng nhập để ước lượng nhanh trình độ.",
     highlights: [
-      'Không bắt buộc tạo tài khoản trước',
-      'Ước lượng điểm & phân tích Part yếu',
-      'Đồng bộ kết quả ngay khi đăng ký',
+      "Không bắt buộc tạo tài khoản trước",
+      "Ước lượng điểm & phân tích Part yếu",
+      "Đồng bộ kết quả ngay khi đăng ký",
     ],
-    ctaLabel: 'Thiết lập & Làm thử',
-    ctaHref: '/register',
+    ctaLabel: "Làm thử ngay (Không cần đăng nhập)",
+    ctaHref: "/guest-test/de-danh-gia-nhanh-mini-20",
     featured: false,
   },
   {
-    badge: 'Chuẩn Phenikaa · Phổ biến nhất',
-    badgeClass: 'bg-orange-500 text-white dark:bg-orange-500 dark:text-white',
-    title: 'Đề Tiếng Anh Đầu vào Phenikaa',
-    duration: '60 phút',
-    questions: '100 câu hỏi',
+    badge: "Chuẩn Phenikaa · Phổ biến nhất",
+    badgeClass: "bg-orange-500 text-white dark:bg-orange-500 dark:text-white",
+    title: "Đề Tiếng Anh Đầu vào Phenikaa",
+    duration: "60 phút",
+    questions: "50 câu hỏi",
     description:
-      'Mô phỏng đúng cấu trúc 50 câu Nghe + 50 câu Đọc đầu khóa của Trường Đại học Phenikaa với chế độ phòng thi nghiêm túc.',
+      "Mô phỏng đúng cấu trúc đề kiểm tra đầu khóa ĐH Phenikaa: Nghe 10 câu · Ngữ pháp 15 câu · Từ vựng 15 câu · Đọc hiểu 10 câu.",
     highlights: [
-      'Khóa tua audio ở chế độ Thi thật',
-      'Cảnh báo trực quan mốc 15 phút & 5 phút cuối',
-      'Đối chiếu trực tiếp chuẩn ngành QĐ 1010',
+      "Khóa tua audio ở chế độ Thi thật",
+      "Cảnh báo trực quan mốc 15 phút & 5 phút cuối",
+      "Đối chiếu trực tiếp chuẩn ngành QĐ 1010",
     ],
-    ctaLabel: 'Bắt đầu ôn đề đầu vào',
-    ctaHref: '/register',
+    ctaLabel: "Bắt đầu ôn đề đầu vào",
+    ctaHref: "/register",
     featured: true,
   },
   {
-    badge: 'Chuẩn Quốc tế IIG / ETS',
+    badge: "Chuẩn Quốc tế IIG / ETS",
     badgeClass:
-      'bg-blue-100 text-[#0B3C5D] dark:bg-blue-950/70 dark:text-blue-300',
-    title: 'TOEIC Full Test Chuyên nghiệp',
-    duration: '120 phút',
-    questions: '200 câu hỏi',
+      "bg-blue-100 text-[#0B3C5D] dark:bg-blue-950/70 dark:text-blue-300",
+    title: "TOEIC Full Test Chuyên nghiệp",
+    duration: "120 phút",
+    questions: "200 câu hỏi",
     description:
-      'Trải nghiệm trọn vẹn 45 phút Listening + 75 phút Reading trên giao diện Split-pane 2 cột chuẩn thi máy tính, quy đổi thang 10–990.',
+      "Trải nghiệm trọn vẹn 45 phút Listening + 75 phút Reading trên giao diện Split-pane 2 cột chuẩn thi máy tính, quy đổi thang 10–990.",
     highlights: [
-      'Lưu nháp tự động chống mất bài khi F5 / rớt mạng',
-      'Phím tắt A/B/C/D, mũi tên chuyển câu, F cắm cờ',
-      'Review giải thích song ngữ & tô sáng dẫn chứng',
+      "Lưu nháp tự động chống mất bài khi F5 / rớt mạng",
+      "Phím tắt A/B/C/D, mũi tên chuyển câu, F cắm cờ",
+      "Review giải thích song ngữ & tô sáng dẫn chứng",
     ],
-    ctaLabel: 'Chinh phục Full Test 990',
-    ctaHref: '/register',
+    ctaLabel: "Chinh phục Full Test 990",
+    ctaHref: "/register",
     featured: false,
   },
 ];
@@ -88,39 +88,39 @@ const EXAM_MODES = [
 const CORE_FEATURES = [
   {
     icon: Columns2,
-    title: 'Phòng thi Split-Pane 2 cột chuẩn máy tính',
-    desc: 'Cột trái hiển thị hình ảnh/đoạn văn đọc hiểu kéo chỉnh tỷ lệ & cỡ chữ; cột phải hiển thị câu hỏi cùng bảng lưới 100/200 câu trực quan.',
-    tag: 'Mock Test Room',
+    title: "Phòng thi Split-Pane 2 cột chuẩn máy tính",
+    desc: "Cột trái hiển thị hình ảnh/đoạn văn đọc hiểu kéo chỉnh tỷ lệ & cỡ chữ; cột phải hiển thị câu hỏi cùng bảng lưới 100/200 câu trực quan.",
+    tag: "Mock Test Room",
   },
   {
     icon: Headphones,
-    title: 'Luyện sâu Part 1–7 & Tap-to-translate',
-    desc: 'Tùy chỉnh tốc độ audio 0.75x–1.5x, lặp câu (Loop), bật/tắt Transcript song ngữ Anh–Việt và chạm bất kỳ từ nào để tra nghĩa tức thì.',
-    tag: 'Listening & Reading',
+    title: "Luyện sâu Part 1–7 & Tap-to-translate",
+    desc: "Tùy chỉnh tốc độ audio 0.75x–1.5x, lặp câu (Loop), bật/tắt Transcript song ngữ Anh–Việt và chạm bất kỳ từ nào để tra nghĩa tức thì.",
+    tag: "Listening & Reading",
   },
   {
     icon: Mic,
-    title: 'Luyện đủ 4 Kỹ năng: Speaking & Writing',
-    desc: 'Đáp ứng chuẩn bắt buộc cho sinh viên K17+: thu âm trực tiếp trên trình duyệt, khung viết đếm từ (Word Counter) và tích hợp Gemini AI chấm chữa.',
-    tag: 'TOEIC 4 Kỹ năng',
+    title: "Luyện đủ 4 Kỹ năng: Speaking & Writing",
+    desc: "Đáp ứng chuẩn bắt buộc cho sinh viên K17+: thu âm trực tiếp trên trình duyệt, khung viết đếm từ (Word Counter) và tích hợp Gemini AI chấm chữa.",
+    tag: "TOEIC 4 Kỹ năng",
   },
   {
     icon: Brain,
-    title: 'Kho 600 từ TOEIC & Flashcard SRS (SM-2)',
-    desc: 'Ôn từ vựng cốt lõi theo thuật toán lặp lại ngắt quãng 4 mức (Again/Hard/Good/Easy), hỗ trợ lưu từ cá nhân và xuất file PDF/CSV.',
-    tag: 'Vocabulary SRS',
+    title: "Kho 600 từ TOEIC & Flashcard SRS (SM-2)",
+    desc: "Ôn từ vựng cốt lõi theo thuật toán lặp lại ngắt quãng 4 mức (Again/Hard/Good/Easy), hỗ trợ lưu từ cá nhân và xuất file PDF/CSV.",
+    tag: "Vocabulary SRS",
   },
   {
     icon: TrendingUp,
-    title: 'Sổ tay lỗi sai & Biểu đồ Radar năng lực',
-    desc: 'Tự động gom mọi câu làm sai theo từng Part cho đến khi làm đúng 2 lần liên tiếp; theo dõi tiến độ qua Line Chart & Radar Chart.',
-    tag: 'Analytics',
+    title: "Sổ tay lỗi sai & Biểu đồ Radar năng lực",
+    desc: "Tự động gom mọi câu làm sai theo từng Part cho đến khi làm đúng 2 lần liên tiếp; theo dõi tiến độ qua Line Chart & Radar Chart.",
+    tag: "Analytics",
   },
   {
     icon: Users,
-    title: 'Ghép cặp Study Buddy & BXH Khoa/Trường',
-    desc: 'Tìm bạn đồng hành cùng mục tiêu điểm & cùng Trường/Khoa, giữ chuỗi ngày học (Streak), nhắc học nhẹ và thi đua trên bảng xếp hạng.',
-    tag: 'Community',
+    title: "Ghép cặp Study Buddy & BXH Khoa/Trường",
+    desc: "Tìm bạn đồng hành cùng mục tiêu điểm & cùng Trường/Khoa, giữ chuỗi ngày học (Streak), nhắc học nhẹ và thi đua trên bảng xếp hạng.",
+    tag: "Community",
   },
 ];
 
@@ -156,23 +156,15 @@ export default function HomePage() {
 
                 <ScrollReveal delay={90}>
                   <h1 className="mt-5 text-3xl leading-[1.15] font-extrabold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
-                    Chinh phục{' '}
+                    Chinh phục{" "}
                     <span className="animate-gradient-text bg-gradient-to-r from-[#0B3C5D] via-[#1c77b8] to-orange-600 bg-clip-text text-transparent dark:from-sky-300 dark:via-blue-400 dark:to-orange-400">
                       TOEIC 4 Kỹ năng
-                    </span>{' '}
-                    &amp; Chuẩn ngoại ngữ{' '}
+                    </span>{" "}
+                    &amp; Chuẩn ngoại ngữ{" "}
                     <span className="text-orange-600 dark:text-orange-400">
                       Phenikaa
                     </span>
                   </h1>
-                </ScrollReveal>
-
-                <ScrollReveal delay={170}>
-                  <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
-                    Hệ thống tự động nhận diện Khóa &amp; Ngành học từ email sinh
-                    viên (K16 trở về trước 2 kỹ năng, K17+ đủ 4 kỹ năng), tính
-                    chính xác điểm còn thiếu và mô phỏng phòng thi máy tính 2 cột.
-                  </p>
                 </ScrollReveal>
 
                 <ScrollReveal delay={250}>
@@ -257,12 +249,16 @@ export default function HomePage() {
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
               {EXAM_MODES.map((mode, idx) => (
-                <ScrollReveal key={mode.title} delay={idx * 120} className="h-full">
+                <ScrollReveal
+                  key={mode.title}
+                  delay={idx * 120}
+                  className="h-full"
+                >
                   <SpotlightCard
                     className={
                       mode.featured
-                        ? 'group h-full rounded-3xl border-2 border-[#0B3C5D] bg-slate-50/80 p-6 shadow-xl shadow-[#0B3C5D]/10 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl sm:p-7 dark:border-orange-500 dark:bg-slate-900'
-                        : 'group h-full rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-orange-300 hover:shadow-xl sm:p-7 dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-orange-800'
+                        ? "group h-full rounded-3xl border-2 border-[#0B3C5D] bg-slate-50/80 p-6 shadow-xl shadow-[#0B3C5D]/10 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl sm:p-7 dark:border-orange-500 dark:bg-slate-900"
+                        : "group h-full rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-orange-300 hover:shadow-xl sm:p-7 dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-orange-800"
                     }
                   >
                     <div>
@@ -307,8 +303,8 @@ export default function HomePage() {
                       href={mode.ctaHref}
                       className={
                         mode.featured
-                          ? 'btn-shimmer mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B3C5D] px-4 py-3 text-sm font-bold text-white transition-all duration-200 hover:bg-[#092f49] active:scale-[0.98] dark:bg-orange-600 dark:hover:bg-orange-500'
-                          : 'mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-800 transition-all duration-200 hover:border-slate-400 hover:bg-slate-50 active:scale-[0.98] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700'
+                          ? "btn-shimmer mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B3C5D] px-4 py-3 text-sm font-bold text-white transition-all duration-200 hover:bg-[#092f49] active:scale-[0.98] dark:bg-orange-600 dark:hover:bg-orange-500"
+                          : "mt-7 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-bold text-slate-800 transition-all duration-200 hover:border-slate-400 hover:bg-slate-50 active:scale-[0.98] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
                       }
                     >
                       <span>{mode.ctaLabel}</span>
@@ -403,7 +399,8 @@ export default function HomePage() {
                           Áp chuẩn QĐ 1010
                         </div>
                         <p className="mt-1 text-xs text-blue-100/85">
-                          Tự nhận diện K16 (2 kỹ năng) &amp; K17+ (đủ 4 kỹ năng).
+                          Tự nhận diện K16 (2 kỹ năng) &amp; K17+ (đủ 4 kỹ
+                          năng).
                         </p>
                       </div>
 
@@ -416,7 +413,8 @@ export default function HomePage() {
                           Luyện đề &amp; Bứt phá
                         </div>
                         <p className="mt-1 text-xs text-blue-100/85">
-                          Làm thử Mini Test, khóa sạch lỗi sai &amp; đạt chuẩn đầu ra.
+                          Làm thử Mini Test, khóa sạch lỗi sai &amp; đạt chuẩn
+                          đầu ra.
                         </p>
                       </div>
                     </div>
